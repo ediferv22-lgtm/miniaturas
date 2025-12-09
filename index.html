@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="i18n-title">Edifer Vásquez — Portafolio de Editor de Video Experto</title>
+    <meta name="description" id="i18n-meta-desc" content="Edición profesional para Shorts, Reels y TikTok. Especialista en retención y alta conversión." />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* =========================
+           BASE / VARIABLES
+           ========================= */
+        :root {
+            --bg: #131212;
+            --card-bg: #111010;
+            --text-primary: #ffffff;
+            --text-secondary: #bfc5d8;
+            --accent1: #aaaaaa;
+            --accent2: #fa0000;
+            --radius: 12px;
+            /* Ancho máximo aumentado a 1600px */
+            --max-w: 1600px; 
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.4); 
+            --glow: 0 6px 20px rgba(226,77,168,0.18), inset 0 -6px 14px rgba(226,77,168,0.04);
+            --transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(800px 400px at 90% 10%, rgba(107,140,255,0.06), transparent),
+                        radial-gradient(700px 300px at 10% 90%, rgba(226,77,168,0.05), transparent),
+                        var(--bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            /* Padding ajustado para márgenes mínimos */
+            padding: 2rem 2rem; 
+        }
+
+        .container { 
+            width: 100%; 
+            max-width: var(--max-w); 
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--accent1), var(--accent2));
+            color: var(--bg);
+            /* Padding ajustado para dar más cuerpo a los botones */
+            padding: 0.8rem 1.6rem; 
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 800;
+            transition: var(--transition);
+            box-shadow: var(--glow);
+        }
+        .cta-button:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(226,77,168,0.3); }
+
+        /* =========================
+           HERO SECTION
+           ========================= */
+        .hero {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            min-height: 250px; 
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            z-index: 1;
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-start;
+            padding: 20px;
+        }
+
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://github.com/ediferv22-lgtm/upwork/blob/main/1.jpg?raw=true');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.8) grayscale(0.1);
+            z-index: 0;
+        }
+
+        .language-selector { position: relative; z-index: 10; margin: 0; }
+        .lang-button {
+            background: rgba(14, 13, 20, 0.7); 
+            backdrop-filter: blur(5px);
+            color: var(--text-primary);
+            border: 1px solid var(--accent1); 
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: background-color 0.2s;
+        }
+        .lang-button:hover { 
+            background: rgba(14, 13, 20, 0.9); 
+        }
+        
+        /* PROFILE SECTION */
+        .profile-section {
+            display: flex; 
+            align-items: stretch;
+            grid-template-columns: 3fr 1fr; 
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .profile-mini-banner {
+            background: linear-gradient(90deg, var(--accent1), var(--accent2));
+            color: #fff;
+            padding: 6px 15px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            z-index: 10;
+        }
+        
+        @media (max-width: 900px) {
+            .profile-section { 
+                display: grid; 
+                grid-template-columns: 1fr; 
+            }
+            .profile-card { order: -1; margin-bottom: 0; }
+            .profile-info { order: 0; margin-top: 2rem; }
+        }
+
+        @media (max-width: 768px) { .hero { display: none; } }
+
+        /* VIDEO PRINCIPAL (HORIZONTAL - 16:9) */
+        .profile-info {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 0;
+            box-shadow: var(--shadow);
+            flex: 3; 
+            display: flex;
+            flex-direction: column; 
+        }
+        
+        /* Contenido de relleno debajo del video: Relojes */
+        .video-padding-content {
+            padding: 2rem 1.5rem; 
+            flex-shrink: 0; 
+            color: var(--text-secondary);
+        }
+        
+        /* Contenedor Flex para la alineación horizontal de los relojes */
+        .clocks-container {
+            display: flex;
+            justify-content: space-between; 
+            gap: 10px; 
+            width: 100%;
+        }
+
+        /* **ESTILOS PARA RELOJ RECTANGULAR** */
+        .clock-display {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius); 
+            padding: 10px 5px;
+            flex: 1; 
+            text-align: center;
+            flex-direction: column; 
+            display: flex;
+            justify-content: center;
+        }
+        
+        /* Título del reloj */
+        .clock-display h4 {
+            font-size: 0.75rem; 
+            color: var(--accent1); 
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        /* Hora, Minutos, Segundos y AM/PM - DESKTOP */
+        .clock-display p {
+            font-size: 2.2rem; 
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1;
+            /* FIX: Para alinear horizontalmente la hora y AM/PM y evitar el parpadeo */
+            display: flex; 
+            justify-content: center;
+            align-items: flex-end; /* Alinea AM/PM con la base de la hora */
+        }
+        
+        /* Nuevo estilo para la hora principal (main time) */
+        .clock-display .time-main {
+            line-height: 1;
+        }
+
+        /* Nuevo estilo para el AM/PM (Ahora como span fijo) */
+        .clock-display .time-ampm {
+            font-size: 0.75rem; 
+            font-weight: 600;
+            color: var(--text-primary);
+            padding-left: 5px; 
+            /* FIX: Asegura un espacio fijo para evitar saltos de línea al cambiar el contenido */
+            min-width: 35px; 
+            line-height: 1.5; /* Ajuste para centrado vertical */
+        }
+        
+        /* Responsive adjustment for small screens (1 column) */
+        @media (max-width: 600px) {
+            .clocks-container {
+                flex-direction: column; 
+                gap: 1rem;
+            }
+            .clock-display {
+                width: 100%; 
+                padding: 0.75rem 1rem;
+            }
+            /* REDUCIDO: Tamaño del dígito en móvil */
+            .clock-display p {
+                font-size: 1.5rem; 
+            }
+            /* REDUCIDO: Tamaño del dígito en móvil */
+            .clock-display .time-ampm {
+                font-size: 0.6rem;
+                padding-left: 3px;
+                min-width: 25px;
+            }
+        }
+        /* FIN ESTILOS DE RELOJ */
+
+        .video-container-autoplay {
+            width: 100%; height: 0;
+            padding-bottom: 56.25%; 
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            flex-shrink: 0; 
+        }
+        .video-container-autoplay iframe {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: none; border-radius: var(--radius);
+        }
+
+        /* ESTILOS DE OVERLAY (MINIATURA CLICK-TO-PLAY) */
+        .video-overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: var(--radius);
+            overflow: hidden;
+            /* PROPIEDADES AÑADIDAS PARA LA MINIATURA */
+            background-size: cover; 
+            background-position: center; 
+            transition: filter 0.2s ease; /* Transición para el efecto hover */
+            filter: brightness(0.8); /* Oscurecimiento por defecto */
+        }
+        .video-overlay:hover { 
+            filter: brightness(0.9); /* Efecto hover */
+        }
+        /* Las siguientes reglas de imagen no son necesarias al usar background-image */
+        /* .video-overlay img {
+            width: 100%; height: 100%; object-fit: cover; filter: brightness(0.8); transition: filter 0.2s ease;
+        }
+        .video-overlay:hover img { filter: brightness(0.9); } */
+        .video-overlay button {
+            position: absolute; background: rgba(226, 77, 168, 0.8); border: none; border-radius: 50%;
+            width: 80px; height: 80px; font-size: 3rem; color: white; display: flex;
+            align-items: center; justify-content: center; cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4); z-index: 2;
+        }
+        .video-overlay button:hover { transform: scale(1.05); background: var(--accent1); }
+
+        /* PROFILE CARD (Columna Derecha) */
+        .profile-card {
+            background: var(--card-bg); border-radius: var(--radius);
+            padding: 2.5rem 1.5rem 1.5rem;
+            display: flex; flex-direction: column; align-items: center;
+            text-align: center; gap: 1rem; box-shadow: var(--shadow);
+            position: relative; flex: 1; 
+        }
+        /* CAMBIO: Avatar más grande */
+        .avatar { width: 150px; height: 150px; border-radius: 50%; overflow: hidden; border: 4px solid var(--accent2); margin-top: 5px; }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .profile-role { font-weight: 800; font-size: 1.1rem; }
+        .profile-card p.description { 
+            /* CAMBIO: Fuente más grande para la descripción */
+            font-size: 1.1rem; 
+            color: var(--text-secondary); 
+            margin-top: 0.75rem; /* Aumentado el margen superior */
+            margin-bottom: 1rem; 
+            line-height: 1.5; /* Aumentado line-height para legibilidad */
+        }
+
+        /* GALLERY */
+        .section-title { font-size: 2rem; font-weight: 800; margin-bottom: 1.5rem; border-left: 4px solid var(--accent1); padding-left: 10px; }
+        .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        @media (max-width: 900px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) { .gallery { grid-template-columns: 1fr; } }
+        
+        .video-card { 
+            background: var(--card-bg); 
+            border-radius: var(--radius); 
+            cursor: pointer; 
+            transition: var(--transition); 
+            box-shadow: var(--shadow);
+            position: relative; /* Necesario para posicionar la estrella */
+        }
+
+        .video-card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 10px 30px rgba(226,77,168,0.2); 
+        }
+
+        /* ESTILOS DE LA ESTRELLA (BOTÓN DE FAVORITO) */
+        .favorite-toggle {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+            line-height: 1;
+            cursor: pointer;
+            z-index: 10; 
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.7);
+            /* Color por defecto: Gris (No favorito) */
+            color: rgba(255, 255, 255, 0.3);
+            transition: color 0.2s, transform 0.1s;
+        }
+
+        /* Hover: Se ilumina ligeramente */
+        .favorite-toggle:hover {
+            color: rgba(255, 255, 255, 0.6);
+            transform: scale(1.1);
+        }
+
+        /* Estado "Favorito": Color de acento */
+        .video-card.preferred .favorite-toggle {
+            color: gold; 
+            text-shadow: 0 0 10px gold, 0 0 5px rgba(0, 0, 0, 0.7);
+        }
+        /* FIN ESTILOS DE LA ESTRELLA */
+
+        /* MINIATURA: RELACIÓN DE ASPECTO 16:9 HORIZONTAL */
+        .video-thumbnail { 
+            width: 100%; height: 0; 
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            position: relative; 
+            background-color: var(--card-bg); 
+            background-size: cover; 
+            background-position: center; 
+            background-repeat: no-repeat; 
+            border-radius: var(--radius) var(--radius) 0 0; 
+            overflow: hidden; 
+        }
+        .video-thumbnail::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.2); z-index: 1; pointer-events: none; border-radius: var(--radius) var(--radius) 0 0; }
+        
+        /* MODIFICACIÓN: Quitar el icono de 'reproducción' ya que ahora son imágenes expandibles */
+        .video-thumbnail::after { content: ''; display: none; }
+        
+        .video-info { padding: 1rem; }
+        .video-info h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+        .video-info p { font-size: 0.85rem; color: var(--text-secondary); }
+        
+        /* CTA FLOTANTE Y LIGHTBOX */
+        #fixed-cta-button { position: fixed; bottom: 20px; left: 20px; background: linear-gradient(90deg, var(--accent1), var(--accent2)); color: var(--bg); width: 120px; height: 120px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; text-decoration: none; font-weight: 800; font-size: 0.9rem; padding: 10px; box-shadow: var(--glow); transform: scale(1); animation: pulse 2s infinite; z-index: 99; transition: transform 0.2s; line-height: 1.2; }
+        #fixed-cta-button:hover { transform: scale(1.05); animation: none; box-shadow: 0 8px 25px rgba(226,77,168,0.3); }
+        #fixed-cta-button span { display: block; margin-top: 5px; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(226, 77, 168, 0.7); } 70% { box-shadow: 0 0 0 25px rgba(226, 77, 168, 0); } 100% { box-shadow: 0 0 0 0 rgba(226, 77, 168, 0); } }
+        @media (max-width: 600px) { #fixed-cta-button { width: 100px; height: 100px; font-size: 0.8rem; } }
+        #scroll-to-top { position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; font-size: 1.5rem; border-radius: 50%; border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 90; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s, transform 0.2s; transform: translateY(10px); background: linear-gradient(90deg, var(--accent1), var(--accent2)); color: var(--bg); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4); }
+        #scroll-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+        .final-cta { background: linear-gradient(90deg, var(--accent1), var(--accent2)); padding: 2rem; border-radius: var(--radius); text-align: center; margin-top: 3rem; margin-bottom: 2rem; box-shadow: var(--glow); }
+        .final-cta h2 { font-size: 1.8rem; margin-bottom: 1rem; color: var(--text-primary); }
+        /* Ajustar el botón final también para uniformidad */
+        .final-cta .cta-button { margin: 0 auto; background: var(--bg); color: var(--accent1); padding: 0.8rem 1.6rem; }
+        .final-cta .cta-button:hover { transform: translateY(-3px); background: #1a1a20; color: var(--accent2); }
+        footer { text-align: center; padding: 1.5rem 0; border-top: 1px solid rgba(255, 255, 255, 0.1); color: var(--text-secondary); font-size: 0.8rem; }
+
+        /* ESTILOS DE LIGHTBOX MODIFICADOS PARA IMAGEN (16:9 o flexible) */
+        .lightbox { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.9); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
+        .lightbox.active { display: flex; }
+        
+        .lightbox-content { 
+            position: relative; 
+            width: 90%; 
+            max-width: 1200px; /* Ancho máximo para la imagen */
+            max-height: 90vh; /* Altura máxima del viewport */
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.7); 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--card-bg); /* Fondo de la imagen (por si la imagen no llena el contenedor) */
+        }
+        
+        /* El elemento iframe/wrapper anterior se ha eliminado del HTML, solo necesitamos el estilo para la imagen */
+        .lightbox-content #lightbox-image {
+            max-width: 100%; 
+            max-height: 100%; 
+            object-fit: contain; /* Asegura que la imagen completa sea visible */
+            border-radius: var(--radius);
+            display: block;
+        }
+
+        .close-btn { position: absolute; top: -15px; right: -15px; background: var(--accent1); color: #fff; border: none; width: 30px; height: 30px; border-radius: 50%; font-size: 18px; cursor: pointer; }
+        .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255, 255, 255, 0.1); color: var(--text-primary); border: none; padding: 15px 10px; font-size: 2rem; cursor: pointer; border-radius: 8px; display: none; }
+        .nav-btn:hover { background: rgba(255, 255, 255, 0.2); }
+        .prev-btn { left: 20px; } .next-btn { right: 20px; }
+        @media (min-width: 768px) { .nav-btn { display: block; } }
+        @media (max-width: 600px) { .lightbox-content { max-width: 90vw; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header style="display:none;"></header>
+
+        <section class="hero" id="hero-section">
+            <div class="hero-bg"></div>
+            <div class="language-selector"><button id="lang-toggle" class="lang-button" data-lang="en">ES / EN</button></div>
+            <div class="hero-content"></div>
+        </section>
+
+        <section class="profile-section">
+            <div class="profile-info">
+                
+                <div class="video-container-autoplay">
+                    <div 
+                        id="presentation-video-placeholder"
+                        class="video-overlay" 
+                        data-video-url="https://www.youtube.com/watch?v=gpIiKhLyE-U"
+                        style="background-image: url('https://github.com/ediferv22-lgtm/upwork/blob/main/2.png?raw=true');">
+                        <button aria-label="Reproducir video de presentación">▶</button>
+                    </div>
+                    </div>
+
+                <div class="video-padding-content">
+                    <div class="clocks-container">
+                        <div class="clock-display">
+                            <h4 id="i18n-clock-ve">VENEZUELA (CCS)</h4>
+                            <p id="clock-ve" class="time-display"><span class="time-main">--:--:--</span><span class="time-ampm"></span></p>
+                        </div>
+                        <div class="clock-display">
+                            <h4 id="i18n-clock-na">ESTADOS UNIDOS (NYC)</h4>
+                            <p id="clock-na" class="time-display"><span class="time-main">--:--:--</span><span class="time-ampm"></span></p>
+                        </div>
+                        <div class="clock-display">
+                            <h4 id="i18n-clock-eu">ESPAÑA (MAD)</h4>
+                            <p id="clock-eu" class="time-display"><span class="time-main">--:--:--</span><span class="time-ampm"></span></p>
+                        </div>
+                        <div class="clock-display">
+                            <h4 id="i18n-clock-ch">CHINA (SHA)</h4>
+                            <p id="clock-ch" class="time-display"><span class="time-main">--:--:--</span><span class="time-ampm"></span></p>
+                        </div>
+                    </div>
+                </div>
+                </div>
+
+            <div class="profile-card">
+                <div class="profile-mini-banner" id="i18n-profile-cert">Certified Video Editor</div>
+                <div class="avatar"><img src="https://raw.githubusercontent.com/ediferv22-lgtm/upwork/refs/heads/main/WhatsApp%20Image%202025-09-21%20at%203.57.29%20PM%20(3).jpeg" alt="Foto de perfil de Edifer Vásquez"></div>
+                <h3 class="profile-role" id="i18n-profile-name">Edifer Vásquez</h3>
+                <p class="description" id="i18n-profile-desc">
+                    I'm a <strong>Certified Specialist</strong> focused exclusively on <strong>High-Impact Short-Form Content</strong> (YouTube Shorts, Reels, TikTok, and Facebook). My mission is to take your footage and transform it into <strong>high-retention, viral videos</strong> designed to boost <strong>engagement</strong> and conversion. I guarantee a <strong>professional workflow</strong> using <strong>CapCut Pro, Premiere Pro, After Effects, and KlingAI</strong> for the highest-quality results.
+                </p>
+                
+                <a href="https://www.upwork.com/freelancers/~01431f49760d65715f?viewMode=1" class="cta-button" id="i18n-send-prop-1" style="width:100%; box-shadow:none; margin-bottom: 0.5rem;">Accept Proposal</a>
+                
+                <a href="#portfolio-section" class="cta-button" id="i18n-view-portfolio" style="width:100%; background:rgba(255,255,255,0.1); color:var(--text-primary); margin-top:0.5rem; box-shadow:none;">View Portfolio</a>
+            </div>
+        </section>
+
+        <section id="portfolio-section">
+            <h2 class="section-title" id="i18n-section-portfolio">Featured Portfolio</h2>
+            <div class="gallery" id="gallery-container">
+                
+                <div class="video-card" 
+                    data-video-id="vimeo-1" 
+                    data-video-url="https://youtube.com/shorts/AOOiI016heY" 
+                    data-thumb-url="https://github.com/ediferv22-lgtm/upwork/blob/main/%C2%BFHACHER%20BUENO%20O%20HACKER%20MALO%20(3).jpg?raw=true">
+                    <span class="favorite-toggle" title="Marcar como favorito">★</span>
+                    <div class="video-thumbnail"></div>
+                    <div class="video-info"><h3 id="i18n-video-title-1">Vimeo Short 1</h3><p>Descripción: Videos de alta calidad transformados por Edifer Vásquez</p></div>
+                </div>
+                
+                <div class="video-card" 
+                    data-video-id="vimeo-2" 
+                    data-video-url="https://youtube.com/shorts/OlNUeh5yMgE" 
+                    data-thumb-url="https://github.com/ediferv22-lgtm/upwork/blob/main/WhatsApp%20Image%202025-09-24%20at%204.57.58%20PM.jpeg?raw=true">
+                    <span class="favorite-toggle" title="Marcar como favorito">★</span>
+                    <div class="video-thumbnail"></div>
+                    <div class="video-info"><h3 id="i18n-video-title-2">Vimeo Short 2</h3><p>Descripción: Videos de alta calidad transformados por Edifer Vásquez</p></div>
+                </div>
+                
+                <div class="video-card" 
+                    data-video-id="vimeo-3" 
+                    data-video-url="https://youtube.com/shorts/6Shgx7i_4aA" 
+                    data-thumb-url="https://github.com/ediferv22-lgtm/upwork/blob/main/%C2%BFHACHER%20BUENO%20O%20HACKER%20MALO.png?raw=true">
+                    <span class="favorite-toggle" title="Marcar como favorito">★</span>
+                    <div class="video-thumbnail"></div>
+                    <div class="video-info"><h3 id="i18n-video-title-3">Vimeo Short 3</h3><p>Descripción: Videos de alta calidad transformados por Edifer Vásquez</p></div>
+                </div>
+
+                <div class="video-card" 
+                    data-video-id="vimeo-4" 
+                    data-video-url="https://youtube.com/shorts/j5LQJU7Hi3g" 
+                    data-thumb-url="https://github.com/ediferv22-lgtm/upwork/blob/main/WhatsApp%20Image%202025-09-12%20at%206.40.18%20PM.jpeg?raw=true">
+                    <span class="favorite-toggle" title="Marcar como favorito">★</span>
+                    <div class="video-thumbnail"></div>
+                    <div class="video-info"><h3 id="i18n-video-title-4">YouTube Short 4</h3><p>Descripción: Videos de alta calidad transformados por Edifer Vásquez</p></div>
+                </div>
+
+                <div class="video-card" 
+                    data-video-id="vimeo-5" 
+                    data-video-url="https://youtube.com/shorts/64VzdKLHKF8" 
+                    data-thumb-url="https://github.com/ediferv22-lgtm/upwork/blob/main/1.png?raw=true">
+                    <span class="favorite-toggle" title="Marcar como favorito">★</span>
+                    <div class="video-thumbnail"></div>
+                    <div class="video-info"><h3 id="i18n-video-title-5">YouTube Short 5</h3><p>Descripción: Videos de alta calidad transformados por Edifer Vásquez</p></div>
+                </div>
+
+                <div class="video-card" 
+                    data-video-id="vimeo-6" 
+                    data-video-url="https://youtube.com/shorts/Q6n5eIY4jSY" 
+                    data-thumb-url="https://github.com/ediferv22-lgtm/upwork/blob/main/Bienvenido%20a%20mi%20canal%20(7).png?raw=true">
+                    <span class="favorite-toggle" title="Marcar como favorito">★</span>
+                    <div class="video-thumbnail"></div>
+                    <div class="video-info"><h3 id="i18n-video-title-6">Vimeo Short 6</h3><p>Descripción: Videos de alta calidad transformados por Edifer Vásquez</p></div>
+                </div>
+
+                <div class="video-card" 
+                    data-video-id="vimeo-7" 
+                    data-video-url="https://vimeo.com/1122502897" 
+                    data-thumb-url="https://github.com/ediferv22-lgtm/upwork/blob/main/2.png?raw=true">
+                    <span class="favorite-toggle" title="Marcar como favorito">★</span>
+                    <div class="video-thumbnail"></div>
+                    <div class="video-info"><h3 id="i18n-video-title-7">Vimeo Short 7</h3><p>Descripción: Videos de alta calidad transformados por Edifer Vásquez</p></div>
+                </div>
+                
+                <div class="video-card" 
+                    data-video-id="vimeo-8" 
+                    data-video-url="https://youtube.com/shorts/kiMI4pNHb-c" 
+                    data-thumb-url="https://github.com/ediferv22-lgtm/upwork/blob/main/youtube-logo-isolated-on-black-background-free-vector%20(1)%20(1).jpg?raw=true">
+                    <span class="favorite-toggle" title="Marcar como favorito">★</span>
+                    <div class="video-thumbnail"></div>
+                    <div class="video-info"><h3 id="i18n-video-title-8">Vimeo Short 8</h3><p>Descripción: Videos de alta calidad transformados por Edifer Vásquez</p></div>
+                </div>
+                
+                <div class="video-card" 
+                    data-video-id="vimeo-9" 
+                    data-video-url="https://vimeo.com/1126485867" 
+                    data-thumb-url="https://github.com/ediferv22-lgtm/upwork/blob/main/youtube-logo-isolated-on-black-background-free-vector%20(1)%20(1).jpg?raw=true">
+                    <span class="favorite-toggle" title="Marcar como favorito">★</span>
+                    <div class="video-thumbnail"></div>
+                    <div class="video-info"><h3 id="i18n-video-title-9">Vimeo Short 9</h3><p>Descripción: Videos de alta calidad transformados por Edifer Vásquez</p></div>
+                </div>
+        </section>
+        
+        <section class="final-cta" id="contacto-final">
+            <h2 id="i18n-final-cta-h2">Ready to Hire an Expert Editor?</h2>
+            <p style="color:var(--text-primary); margin-bottom:1.5rem;" id="i18n-final-cta-p">Accept my project proposal via Upwork!</p>
+            
+            <a href="https://www.upwork.com/freelancers/~01431f49760d65715f?viewMode=1" class="cta-button" id="i18n-contact-upwork">✅ Accept Proposal via Upwork</a>
+        </section>
+
+        <footer><p id="i18n-footer">© 2024 Edifer Vásquez | Video Editor Portfolio. All Rights Reserved.</p></footer>
+    </div>
+
+    <a href="https://www.upwork.com/freelancers/~01431f49760d65715f?viewMode=1" id="fixed-cta-button" aria-label="Volver a la Propuesta de Upwork" title="Aceptar Propuesta">
+        <span id="i18n-fixed-cta-text">Accept Proposal</span>
+    </a>
+
+    <button id="scroll-to-top" aria-label="Volver arriba">▲</button>
+
+    <div class="lightbox" id="lightbox">
+        <button class="nav-btn prev-btn" id="prev-btn" aria-label="Imagen anterior">‹</button>
+        <div class="lightbox-content">
+            <button class="close-btn" id="close-lightbox" aria-label="Cerrar ventana emergente">X</button>
+            <img id="lightbox-image" src="" alt="Expanded Portfolio Image"> 
+        </div>
+        <button class="nav-btn next-btn" id="next-btn" aria-label="Imagen siguiente">›</button>
+    </div>
+
+    <script>
+        // Funciones de conversión de video y obtención de miniaturas de video ELIMINADAS.
+
+        let imageUrls = []; // Array para almacenar las URLs de las imágenes a expandir
+        let currentImageIndex = -1;
+
+        // Traducciones para los títulos del reloj
+        const clockTranslations = {
+            es: {
+                clock_ve: 'VENEZUELA (CCS)',
+                clock_na: 'ESTADOS UNIDOS (NYC)',
+                clock_eu: 'ESPAÑA (MAD)',
+                clock_ch: 'CHINA (SHA)'
+            },
+            en: {
+                clock_ve: 'VENEZUELA (CCS)',
+                clock_na: 'UNITED STATES (NYC)',
+                clock_eu: 'SPAIN (MAD)',
+                clock_ch: 'CHINA (SHA)'
+            }
+        };
+
+        const translations = {
+            es: {
+                title: 'Edifer Vásquez — Portafolio de Editor de Video Experto',
+                meta_desc: 'Edición profesional para Shorts, Reels y TikTok. Especialista en retención y alta conversión.',
+                profile_cert: 'Editor de Video Certificado',
+                profile_name: 'Edifer Vásquez',
+                // FIX: Traducción fiel de la descripción en Inglés
+                profile_desc: 'Soy un <strong>Especialista Certificado</strong> enfocado exclusivamente en <strong>Contenido de Formato Corto de Alto Impacto</strong> (YouTube Shorts, Reels, TikTok y Facebook). Mi misión es tomar su metraje y transformarlo en <strong>videos virales de alta retención</strong> diseñados para impulsar el <strong>engagement</strong> y la conversión.',
+                send_prop_1: 'Aceptar Propuesta',
+                view_portfolio: 'Ver Portafolio',
+                section_portfolio: 'Portafolio Destacado',
+                final_cta_h2: '¿Listo para Contratar un Editor Experto?',
+                final_cta_p: '¡Acepta mi propuesta de proyecto en Upwork!',
+                contact_upwork: '✅ Aceptar Propuesta de Upwork',
+                footer: '© 2024 Edifer Vásquez | Portafolio de Editor de Video. Todos los derechos reservados.',
+                lang_toggle_text: 'ES / EN',
+                fixed_cta_text: 'Aceptar Propuesta',
+                // Títulos de Shorts
+                video_title_1: 'Imagen Portafolio 1',
+                video_title_2: 'Imagen Portafolio 2',
+                video_title_3: 'Imagen Portafolio 3',
+                video_title_4: 'Imagen Portafolio 4',
+                video_title_5: 'Imagen Portafolio 5',
+                video_title_6: 'Imagen Portafolio 6',
+                video_title_7: 'Imagen Portafolio 7', 
+                video_title_8: 'Imagen Portafolio 8', 
+                video_title_9: 'Imagen Portafolio 9', 
+                video_desc_common: 'Videos de alta calidad transformados por Edifer Vásquez',
+            },
+            en: {
+                title: 'Edifer Vásquez — Expert Video Editor Portfolio',
+                meta_desc: 'Professional editing for Shorts, Reels, and TikTok. Retention and high-conversion specialist.',
+                profile_cert: 'Certified Video Editor',
+                profile_name: 'Edifer Vásquez',
+                profile_desc: 'I\'m a <strong>Certified Specialist</strong> focused exclusively on <strong>High-Impact Short-Form Content</strong> (YouTube Shorts, Reels, TikTok, and Facebook). My mission is to take your footage and transform it into <strong>high-retention, viral videos</strong> designed to boost <strong>engagement</strong> and conversion. ',
+                send_prop_1: 'Accept Proposal',
+                view_portfolio: 'View Portfolio',
+                section_portfolio: 'Featured Portfolio',
+                final_cta_h2: 'Ready to Hire an Expert Editor?',
+                final_cta_p: 'Accept my project proposal via Upwork!',
+                contact_upwork: '✅ Accept Proposal via Upwork',
+                footer: '© 2024 Edifer Vásquez | Video Editor Portfolio. All Rights Reserved.',
+                lang_toggle_text: 'EN / ES',
+                fixed_cta_text: 'Accept Proposal',
+                // Títulos de Shorts
+                video_title_1: 'Portfolio Image 1',
+                video_title_2: 'Portfolio Image 2',
+                video_title_3: 'Portfolio Image 3',
+                video_title_4: 'Portfolio Image 4',
+                video_title_5: 'Portfolio Image 5',
+                video_title_6: 'Portfolio Image 6',
+                video_title_7: 'Portfolio Image 7', 
+                video_title_8: 'Portfolio Image 8', 
+                video_title_9: 'Portfolio Image 9', 
+                video_desc_common: 'High-quality videos transformed by Edifer Vásquez',
+            }
+        };
+
+        const FAVORITES_KEY = 'edifer_video_favorites'; // Clave para LocalStorage
+
+        /* --- FUNCIONES DE FAVORITOS --- */
+        // (Las funciones de favoritos no cambian ya que operan sobre el ID de la tarjeta)
+        const getFavorites = () => {
+            try {
+                const favorites = JSON.parse(localStorage.getItem(FAVORITES_KEY) || '[]');
+                return new Set(favorites);
+            } catch (e) {
+                console.error("Error al leer favoritos de LocalStorage:", e);
+                return new Set();
+            }
+        };
+
+        const saveFavorites = (favorites) => {
+            try {
+                localStorage.setItem(FAVORITES_KEY, JSON.stringify(Array.from(favorites)));
+            } catch (e) {
+                console.error("Error al guardar favoritos en LocalStorage:", e);
+            }
+        };
+
+        const reorderGallery = () => {
+            const galleryContainer = document.getElementById('gallery-container');
+            const videoCards = Array.from(document.querySelectorAll('.video-card'));
+            const favorites = getFavorites();
+
+            const preferredCards = [];
+            const regularCards = [];
+
+            videoCards.forEach(card => {
+                const videoId = card.getAttribute('data-video-id');
+                if (favorites.has(videoId)) {
+                    card.classList.add('preferred');
+                    preferredCards.push(card);
+                } else {
+                    card.classList.remove('preferred');
+                    regularCards.push(card);
+                }
+            });
+
+            galleryContainer.innerHTML = '';
+            const reorderedCards = [...preferredCards, ...regularCards];
+            reorderedCards.forEach(card => galleryContainer.appendChild(card));
+            
+            // 4. Actualizar la lista de URLs (AHORA USA LA URL DE LA MINIATURA/IMAGEN)
+            imageUrls = reorderedCards.map(c => c.getAttribute('data-thumb-url'));
+            
+            attachFavoriteEventListeners();
+        };
+
+        const handleFavoriteToggle = (e) => {
+            e.stopPropagation(); 
+            const card = e.currentTarget.closest('.video-card');
+            const videoId = card.getAttribute('data-video-id');
+            const favorites = getFavorites();
+
+            if (favorites.has(videoId)) {
+                favorites.delete(videoId); 
+            } else {
+                favorites.add(videoId); 
+            }
+
+            saveFavorites(favorites);
+            reorderGallery(); 
+        };
+
+        const attachFavoriteEventListeners = () => {
+            document.querySelectorAll('.favorite-toggle').forEach(toggle => {
+                toggle.removeEventListener('click', handleFavoriteToggle); 
+                toggle.addEventListener('click', handleFavoriteToggle);
+            });
+        };
+
+        /* --- FIN FUNCIONES DE FAVORITOS --- */
+
+        const setLanguage = (lang) => {
+            const t = translations[lang];
+            const ct = clockTranslations[lang]; 
+
+            document.documentElement.lang = lang;
+            document.getElementById('i18n-title').textContent = t.title;
+            document.title = t.title;
+            document.getElementById('i18n-meta-desc').setAttribute('content', t.meta_desc);
+            document.getElementById('i18n-profile-cert').textContent = t.profile_cert;
+            document.getElementById('i18n-profile-name').textContent = t.profile_name;
+            document.getElementById('i18n-profile-desc').innerHTML = t.profile_desc; // Usamos .innerHTML aquí
+            document.getElementById('i18n-send-prop-1').textContent = t.send_prop_1;
+            document.getElementById('i18n-view-portfolio').textContent = t.view_portfolio;
+            document.getElementById('i18n-section-portfolio').textContent = t.section_portfolio;
+            
+            // Traducciones de la Galería 
+            for(let i = 1; i <= 9; i++) {
+                const titleElement = document.getElementById(`i18n-video-title-${i}`);
+                if (titleElement) {
+                    titleElement.textContent = t[`video_title_${i}`];
+                }
+            }
+            // Actualizar todas las descripciones de video
+            document.querySelectorAll('.gallery .video-info p').forEach(p => {
+                p.textContent = t.video_desc_common;
+            });
+
+            document.getElementById('i18n-final-cta-h2').textContent = t.final_cta_h2;
+            document.getElementById('i18n-final-cta-p').textContent = t.final_cta_p;
+            document.getElementById('i18n-contact-upwork').textContent = t.contact_upwork;
+            document.getElementById('i18n-footer').textContent = t.footer;
+            document.getElementById('i18n-fixed-cta-text').textContent = t.fixed_cta_text; 
+            const langToggle = document.getElementById('lang-toggle');
+            langToggle.setAttribute('data-lang', lang);
+            langToggle.textContent = t.lang_toggle_text;
+
+            // Actualización de títulos de relojes
+            document.getElementById('i18n-clock-ve').textContent = ct.clock_ve;
+            document.getElementById('i18n-clock-na').textContent = ct.clock_na;
+            document.getElementById('i18n-clock-eu').textContent = ct.clock_eu;
+            document.getElementById('i18n-clock-ch').textContent = ct.clock_ch;
+        };
+
+        /* --- FUNCIONES DE LIGHTBOX DE IMAGEN --- */
+        
+        const showImage = (index) => {
+            currentImageIndex = (index + imageUrls.length) % imageUrls.length;
+            const fullImageUrl = imageUrls[currentImageIndex];
+            
+            // Configurar la imagen del Lightbox
+            document.getElementById('lightbox-image').src = fullImageUrl;
+        };
+
+        const nextImage = () => showImage(currentImageIndex + 1);
+        const prevImage = () => showImage(currentImageIndex - 1);
+        
+        const openLightbox = (fullImageUrl) => {
+            const lightbox = document.getElementById('lightbox');
+            
+            currentImageIndex = imageUrls.findIndex(url => url === fullImageUrl);
+
+            if (currentImageIndex === -1) {
+                 console.error("Image URL not found in gallery:", fullImageUrl);
+                 return;
+            }
+            
+            showImage(currentImageIndex);
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        };
+        
+        const closeLightbox = () => {
+            // Limpiar la fuente de la imagen
+            document.getElementById('lightbox-image').src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'; 
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        };
+
+        /* --- FIN FUNCIONES DE LIGHTBOX DE IMAGEN --- */
+        
+
+        // --- Lógica del Reloj Mundial ---
+        const updateClocks = () => {
+            const timezones = [
+                { id: 'clock-ve', zone: 'America/Caracas' }, 
+                { id: 'clock-na', zone: 'America/New_York' }, 
+                { id: 'clock-eu', zone: 'Europe/Madrid' }, 
+                { id: 'clock-ch', zone: 'Asia/Shanghai' }
+            ];
+
+            const options12h = { 
+                hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true,      
+            };
+            
+            const now = new Date(); 
+
+            timezones.forEach(({ id, zone }) => {
+                const clockElement = document.getElementById(id);
+                if (clockElement) {
+                    try {
+                        const formatter = new Intl.DateTimeFormat('en-US', { 
+                            ...options12h, timeZone: zone
+                        });
+                        
+                        const timeString = formatter.format(now);
+                        
+                        const mainTimeSpan = clockElement.querySelector('.time-main');
+                        const ampmSpan = clockElement.querySelector('.time-ampm');
+                        
+                        const parts = timeString.split(' ');
+                        
+                        if (parts.length === 2) {
+                            mainTimeSpan.textContent = parts[0];
+                            ampmSpan.textContent = parts[1];
+                        } else {
+                            mainTimeSpan.textContent = timeString;
+                            ampmSpan.textContent = '';
+                        }
+                        
+                    } catch (e) {
+                        console.error(`Error fetching time for ${zone}:`, e);
+                        clockElement.querySelector('.time-main').textContent = '--:--:--';
+                        clockElement.querySelector('.time-ampm').textContent = '';
+                    }
+                }
+            });
+        };
+
+        /* --- FUNCIÓN PARA CARGAR EL VIDEO AL HACER CLIC EN LA MINIATURA (REEMPLAZA initializeMainVideoAutoplay) --- */
+        const convertToEmbedUrl = (url) => {
+            let videoId = null;
+            if (url.includes('youtube.com/watch?v=')) {
+                videoId = new URLSearchParams(new URL(url).search).get('v');
+                return videoId ? `https://www.youtube.com/embed/${videoId}` : '';
+            } else if (url.includes('youtube.com/shorts/')) {
+                videoId = url.split('shorts/')[1].split('?')[0];
+                return videoId ? `https://www.youtube.com/embed/${videoId}` : '';
+            } else if (url.includes('youtu.be/')) {
+                videoId = url.split('youtu.be/')[1].split('?')[0];
+                return videoId ? `https://www.youtube.com/embed/${videoId}` : '';
+            } 
+            else if (url.includes('vimeo.com/')) {
+                const parts = url.split('/');
+                videoId = parts.findLast(p => !isNaN(p) && p.length > 0);
+                return videoId ? `https://player.vimeo.com/video/${videoId}` : '';
+            }
+            return ''; 
+        };
+
+        const initializeMainVideoPlayer = () => {
+            const placeholder = document.getElementById('presentation-video-placeholder');
+            
+            if (!placeholder) {
+                console.error("No se encontró el placeholder del video principal.");
+                return;
+            }
+
+            placeholder.addEventListener('click', function() {
+                const mainVideoUrl = this.getAttribute('data-video-url');
+                const embedBaseUrl = convertToEmbedUrl(mainVideoUrl);
+                
+                if (!embedBaseUrl) {
+                    console.error("URL del video principal inválida o no soportada.");
+                    return;
+                }
+                
+                let embedUrl = embedBaseUrl;
+                
+                // Añadir parámetros de reproducción automática y controles al hacer clic
+                if (mainVideoUrl.includes('youtube.com') || mainVideoUrl.includes('youtu.be')) {
+                    // Mute=1 es necesario para que el autoplay funcione en la mayoría de los navegadores.
+                    embedUrl += '?autoplay=1&controls=1&modestbranding=1&rel=0&mute=1'; 
+                } else if (mainVideoUrl.includes('vimeo.com')) {
+                    embedUrl += '?autoplay=1&dnt=1&playsinline=1&muted=1';
+                }
+
+                const iframe = document.createElement('iframe');
+                // IMPORTANTE: NO usamos un ID 'presentation-video' para evitar conflictos con el código antiguo
+                // y para que se comporte solo como un iframe inyectado.
+                iframe.setAttribute('src', embedUrl);
+                iframe.setAttribute('title', 'Video de Presentación');
+                iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+                iframe.setAttribute('allowfullscreen', '');
+                
+                // Asegurar que el iframe ocupe todo el contenedor
+                iframe.style.position = 'absolute';
+                iframe.style.top = '0';
+                iframe.style.left = '0';
+                iframe.style.width = '100%';
+                iframe.style.height = '100%';
+                iframe.style.border = 'none';
+                iframe.style.borderRadius = 'var(--radius)';
+
+                // Reemplazar el placeholder (miniatura) con el iframe del video
+                this.parentNode.replaceChild(iframe, this);
+            });
+        };
+        /* --- FIN FUNCIÓN DE CARGA POR CLIC --- */
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const langToggle = document.getElementById('lang-toggle');
+            
+            setLanguage('en'); 
+
+            langToggle.addEventListener('click', () => {
+                const currentLang = langToggle.getAttribute('data-lang');
+                setLanguage(currentLang === 'en' ? 'es' : 'en');
+            });
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            const scrollToTopBtn = document.getElementById('scroll-to-top');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 400) scrollToTopBtn.classList.add('show');
+                else scrollToTopBtn.classList.remove('show');
+            });
+            scrollToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+            // LLAMADA MODIFICADA: Inicializa el placeholder del video principal
+            initializeMainVideoPlayer();
+
+            const videoCards = Array.from(document.querySelectorAll('.video-card'));
+            
+            videoCards.forEach((c, index) => {
+                if (!c.getAttribute('data-video-id')) {
+                    c.setAttribute('data-video-id', `auto-id-${index}`); 
+                }
+            });
+
+            // 1. Inicializar y reordenar la galería. Esto también llena el array `imageUrls`.
+            reorderGallery();
+            
+            // 2. Inicializar miniaturas y eventos de Lightbox (clic en la tarjeta)
+            videoCards.forEach(c => {
+                const imageUrl = c.getAttribute('data-thumb-url'); // Usamos el atributo para la imagen
+                const thumbnailDiv = c.querySelector('.video-thumbnail');
+                
+                if (imageUrl) {
+                    thumbnailDiv.style.backgroundImage = `url('${imageUrl}')`;
+                } else {
+                    console.warn(`No se encontró miniatura para el video/imagen: ${imageUrl}. Se usará el color de fondo.`);
+                }
+                
+                // Evento para abrir el Lightbox (al hacer clic en cualquier parte de la tarjeta)
+                c.addEventListener('click', (e) => {
+                    // Asegurarse de que el clic no provino del botón de favorito
+                    if (!e.target.classList.contains('favorite-toggle')) {
+                        openLightbox(imageUrl); // Pasar la URL de la imagen
+                    }
+                });
+            });
+            
+            // 3. Lightbox y Navegación de IMÁGENES
+            document.getElementById('close-lightbox').addEventListener('click', closeLightbox);
+            document.getElementById('lightbox').addEventListener('click', (e) => { if (e.target === document.getElementById('lightbox')) closeLightbox(); });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeLightbox();
+                // Navegación de IMÁGENES
+                if (e.key === 'ArrowRight' && document.getElementById('lightbox').classList.contains('active')) nextImage();
+                if (e.key === 'ArrowLeft' && document.getElementById('lightbox').classList.contains('active')) prevImage();
+            });
+            // Botones de navegación de IMÁGENES
+            document.getElementById('prev-btn').addEventListener('click', prevImage);
+            document.getElementById('next-btn').addEventListener('click', nextImage);
+
+            let touchstartX = 0, touchendX = 0;
+            const lightboxContent = document.querySelector('.lightbox-content');
+            lightboxContent.addEventListener('touchstart', e => touchstartX = e.changedTouches[0].screenX);
+            // Navegación de IMÁGENES por swipe
+            lightboxContent.addEventListener('touchend', e => { 
+                touchendX = e.changedTouches[0].screenX; 
+                if (touchendX - touchstartX > 50) prevImage(); 
+                if (touchstartX - touchendX > 50) nextImage(); 
+            });
+
+            // 4. Iniciar y actualizar el reloj cada segundo
+            updateClocks();
+            setInterval(updateClocks, 1000);
+        });
+    </script>
+</body>
+</html>
